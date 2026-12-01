@@ -1,140 +1,134 @@
-import { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
-import { Puzzle, Smartphone } from "lucide-react";
+import { Puzzle } from "lucide-react";
+import AppStoreBadge from "./AppStoreBadge";
 
 const AMO_BADGE =
   "https://blog.mozilla.org/addons/files/2020/04/get-the-addon-fx-apr-2020.svg";
+
 const CHROME_BADGE =
   "https://developer.chrome.com/static/docs/webstore/branding/image/HRs9MPufa1J1h5glNhut.png";
+const EDGE_BADGE =
+  "https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/add-ons-badge-images/microsoft-edge-add-ons-badge.png";
 
-const DEFAULT_LINKS = [
-  {
-    key: "chrome",
-    label: "Download for Chrome/Brave",
-    href:
-      "https://base44.app/api/apps/6a7554db139ec155f84e28de/files/mp/public/6a7554db139ec155f84e28de/dd10a1e71_censorly-v55-chrome.zip",
-    primary: false,
-    order: 0,
-  },
-  {
-    key: "firefox",
-    label: "Download for Firefox",
-    href: "https://addons.mozilla.org/en-GB/android/addon/censorly/",
-    primary: false,
-    order: 1,
-  },
-  {
-    key: "opera",
-    label: "Download for Opera",
-    href:
-      "https://base44.app/api/apps/6a7554db139ec155f84e28de/files/mp/public/6a7554db139ec155f84e28de/123ce5d3d_censorly-v55-opera.zip",
-    primary: false,
-    order: 2,
-  },
-];
+const CHROME_URL =
+  "https://chromewebstore.google.com/detail/censorly/ihebeiliagohkojpchkgafjgndaiagaf";
+const EDGE_URL =
+  "https://microsoftedge.microsoft.com/addons/detail/censorly/hjgcibedhdconlmmmpdfljdlmdiagdmg";
+const FIREFOX_URL = "https://addons.mozilla.org/en-US/firefox/addon/censorly/";
+const OPERA_URL =
+  "https://base44.app/api/apps/6a7554db139ec155f84e28de/files/mp/public/6a7554db139ec155f84e28de/513c2d6b2_censorly-v59-opera.zip";
+const TITANIUM_URL = "https://github.com/jqssun/android-titanium-browser";
 
-export default function DownloadButtons({ className = "" }) {
-  const [links, setLinks] = useState(DEFAULT_LINKS);
+const badgeLinkClass =
+  "inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 min-h-[44px]";
+const badgeImgClass = "h-[44px] sm:h-[52px] w-auto rounded-xl";
 
-  useEffect(() => {
-    let active = true;
-    base44.entities.DownloadLink.list("order", 50)
-      .then((rows) => {
-        if (!active || !rows || rows.length === 0) return;
-        const sorted = [...rows].sort(
-          (a, b) => (a.order || 0) - (b.order || 0)
-        );
-        setLinks(
-          sorted.map((r) => ({
-            key: r.key,
-            label: r.label,
-            href: r.href,
-            primary: !!r.primary,
-            order: r.order || 0,
-          }))
-        );
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+const sectionLabelClass =
+  "text-center text-xs font-mono uppercase tracking-[0.18em] text-neutral-900";
 
+function BadgeWithCaption({ href, ariaLabel, alt, src, caption, className = "" }) {
   return (
-    <div className={`flex flex-row flex-wrap items-center justify-center gap-3 ${className}`}>
-      {links.map((l) => {
-        if (l.key === "chrome") {
-          return (
-            <div key={l.key} className="flex flex-col items-center gap-1">
-              <a
-                href="https://chromewebstore.google.com/detail/censorly/ihebeiliagohkojpchkgafjgndaiagaf"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get Censorly on the Chrome Web Store"
-                className="inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 min-h-[44px]"
-              >
-                <img
-                  src={CHROME_BADGE}
-                  alt="Available in the Chrome Web Store"
-                  className="h-[44px] sm:h-[52px] w-auto max-w-full rounded-xl"
-                  draggable={false}
-                />
-              </a>
-              <a
-                href="https://github.com/jqssun/android-titanium-browser"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[10px] font-medium text-[hsl(var(--wsp-navy)/0.55)] hover:text-[hsl(var(--wsp-accent))] transition-colors"
-              >
-                <Smartphone className="w-3 h-3 text-[hsl(var(--wsp-accent))]" strokeWidth={2} />
-                available on Chromium-based browsers (mobile)
-              </a>
-            </div>
-          );
-        }
-        if (l.key === "firefox") {
-          return (
-            <div key={l.key} className="flex flex-col items-center gap-1">
-              <a
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get Censorly for Firefox from Firefox Add-ons"
-                className="inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 min-h-[44px]"
-              >
-                <img
-                  src={AMO_BADGE}
-                  alt="Get the add-on — Firefox Add-ons"
-                  className="h-[44px] sm:h-[52px] w-auto max-w-full rounded-xl"
-                  draggable={false}
-                />
-              </a>
-              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[hsl(var(--wsp-navy)/0.55)]">
-                <Smartphone className="w-3 h-3 text-[hsl(var(--wsp-accent))]" strokeWidth={2} />
-                Tested on mobile
-              </span>
-            </div>
-          );
-        }
-        const isExternal = l.href.includes("addons.mozilla.org");
-        return (
+    <div className={`flex flex-col items-center gap-1.5 ${className}`}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={ariaLabel}
+        className={badgeLinkClass}
+      >
+        <img src={src} alt={alt} className={badgeImgClass} draggable={false} />
+      </a>
+      <span className="text-[10px] font-mono text-neutral-700">
+        {caption}
+      </span>
+    </div>
+  );
+}
+
+export default function DownloadButtons({
+  className = "",
+  mobileBadgeLabel = "available on Chromium-based browsers (mobile)",
+}) {
+  return (
+    <div
+      className={`rounded-3xl border border-[hsl(var(--wsp-navy)/0.1)] bg-white/80 shadow-sm overflow-hidden ${className}`}
+    >
+      {/* Header */}
+      <div className="px-6 pt-6 pb-5">
+        <div className="text-center text-xs font-mono uppercase tracking-[0.18em] text-[hsl(var(--wsp-accent))] font-semibold">
+          Get Censorly
+        </div>
+        <p className="mt-2 text-center text-sm sm:text-base font-medium text-neutral-900">
+          Filter, hide, or blur unwanted words on any website — 100% locally.
+        </p>
+        <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
+          Desktop + limited mobile support: Chrome, Edge, Brave, Firefox, and
+          Opera on desktop, and{" "}
           <a
-            key={l.key}
-            href={l.href}
-            {...(isExternal
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : { download: true })}
-            className={
-              l.primary
-                ? "wsp-glow inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[hsl(var(--wsp-primary))] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:bg-[hsl(var(--wsp-primary-hover))] transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2"
-                : "inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[hsl(var(--wsp-navy)/0.15)] bg-white px-5 py-3 text-sm sm:text-base font-semibold text-[hsl(var(--wsp-navy))] hover:border-[hsl(var(--wsp-accent))] hover:text-[hsl(var(--wsp-accent))] transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2"
-            }
+            href={TITANIUM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
+          >
+            {mobileBadgeLabel}
+          </a>
+        </p>
+      </div>
+
+      {/* Browser extensions */}
+      <div className="border-t border-[hsl(var(--wsp-navy)/0.1)] px-6 py-6">
+        <div className={sectionLabelClass}>Browser Extension</div>
+        <div className="mt-4 flex flex-wrap items-start justify-center gap-x-5 gap-y-4">
+          <div className="flex flex-col items-center">
+            <a
+              href={CHROME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get Censorly on the Chrome Web Store"
+              className={badgeLinkClass}
+            >
+              <img
+                src={CHROME_BADGE}
+                alt="Available in the Chrome Web Store"
+                className={badgeImgClass}
+                draggable={false}
+              />
+            </a>
+          </div>
+          <BadgeWithCaption
+            href={EDGE_URL}
+            ariaLabel="Get Censorly from Microsoft Edge Add-ons"
+            alt="Get it from Microsoft Edge Add-ons"
+            src={EDGE_BADGE}
+            caption="Works on mobile"
+          />
+          <BadgeWithCaption
+            href={FIREFOX_URL}
+            ariaLabel="Get Censorly for Firefox from Firefox Add-ons"
+            alt="Get the add-on — Firefox Add-ons"
+            src={AMO_BADGE}
+            caption="Works on mobile"
+          />
+        </div>
+        <div className="mt-5 flex justify-center">
+          <a
+            href={OPERA_URL}
+            download
+            aria-label="Download Censorly for Opera"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-sm sm:text-base font-semibold text-white hover:bg-emerald-600 transition-colors h-[44px] sm:h-[52px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2"
           >
             <Puzzle className="w-5 h-5" />
-            {l.label}
+            Get for Opera
           </a>
-        );
-      })}
+        </div>
+      </div>
+
+      {/* Apple */}
+      <div className="border-t border-[hsl(var(--wsp-navy)/0.1)] px-6 py-6">
+        <div className={sectionLabelClass}>Apple — iPhone · iPad · Mac</div>
+        <div className="mt-4 flex justify-center">
+          <AppStoreBadge />
+        </div>
+      </div>
     </div>
   );
 }

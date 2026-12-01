@@ -64,9 +64,9 @@ export default function Installation() {
 
           <div className="mt-8 flex flex-col gap-4">
             <DownloadButtons />
-            <span className="inline-flex items-center gap-2 text-sm text-[hsl(var(--wsp-navy)/0.5)] font-mono">
+            <span className="inline-flex items-center gap-2 text-center text-sm text-[hsl(var(--wsp-navy)/0.5)] font-mono">
               <ExtensionIcon className="w-4 h-4" />
-              v6.7 · ~34KB · open source · Chrome/Edge: chrome://extensions · Firefox: addons.mozilla.org · Opera: extensions page
+              v6.7 · ~34KB · open source · Chrome/Edge: chrome://extensions · Firefox: addons.mozilla.org · Opera: extensions page · Safari on iPhone, iPad &amp; Mac: App Store
             </span>
           </div>
         </ScrollReveal>

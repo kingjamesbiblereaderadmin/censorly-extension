@@ -1,6 +1,8 @@
-import { Mail, Heart, ExternalLink } from "lucide-react";
+import { Mail, Heart, ExternalLink, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import ExtensionIcon from "./ExtensionIcon";
+
+const GITHUB_REPO = "https://github.com/kingjamesbiblereaderadmin/censorly";
 
 export default function Footer() {
   return (
@@ -35,7 +37,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="w-full border-t border-[hsl(var(--wsp-navy)/0.06)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[hsl(var(--wsp-navy)/0.5)]">
+        <div className="w-full border-t border-[hsl(var(--wsp-navy)/0.06)] pt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-[hsl(var(--wsp-navy)/0.5)]">
           <div className="flex items-center gap-5">
             <Link
               to="/privacy"
@@ -50,6 +52,12 @@ export default function Footer() {
               Terms
             </Link>
             <Link
+              to="/changelog"
+              className="hover:text-[hsl(var(--wsp-accent))] transition-colors"
+            >
+              Changelog
+            </Link>
+            <Link
               to="/support"
               className="hover:text-[hsl(var(--wsp-accent))] transition-colors"
             >
@@ -62,15 +70,28 @@ export default function Footer() {
               Licence
             </Link>
             <a
-              href="https://base44.com/superagents"
+              href={GITHUB_REPO}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[hsl(var(--wsp-navy)/0.8)] hover:text-[hsl(var(--wsp-accent))] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 rounded"
+              className="inline-flex items-center gap-1.5 hover:text-[hsl(var(--wsp-accent))] transition-colors"
+              aria-label="View Censorly on GitHub"
             >
-              Made with Superagent AI
+              <Github className="w-3.5 h-3.5" />
+              GitHub
             </a>
           </div>
           <span className="font-mono">© {new Date().getFullYear()} Censorly</span>
+        </div>
+
+        <div className="w-full flex items-center justify-center">
+          <a
+            href="https://base44.com/superagents"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[hsl(var(--wsp-navy)/0.8)] hover:text-[hsl(var(--wsp-accent))] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 rounded"
+          >
+            Made with Superagent AI
+          </a>
         </div>
 
         <a

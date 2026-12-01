@@ -8,7 +8,7 @@ const TOPICS = [
   {
     icon: MonitorSmartphone,
     title: "Supported browsers",
-    body: "Censorly runs on desktop Chromium browsers — Chrome, Edge, and Brave — plus Firefox and Opera on Windows, Mac, and Linux. On mobile it works in Titanium and other Chromium-based mobile browsers that support extensions, and there's a native app for iPhone, iPad, and Mac on the App Store.",
+    body: "Censorly runs on desktop Chromium browsers — Chrome, Edge, and Brave — plus Firefox and Opera on Windows, Mac, and Linux. On mobile, support is limited to Titanium and other Chromium-based mobile browsers that support extensions, and there's a native app for iPhone, iPad, and Mac on the App Store.",
   },
   {
     icon: Puzzle,
@@ -27,7 +27,7 @@ const TOPICS = [
   },
   {
     icon: Smartphone,
-    title: "Installing on Titanium & other Chromium browsers (mobile)",
+    title: "Installing on Titanium & other Chromium browsers (mobile, limited support)",
     body: "For Titanium and other Chromium-based mobile browsers: navigate to the Chrome Web Store, enable Desktop site using the menu button ⋮ in the top right corner, and proceed as normal.",
   },
 ];

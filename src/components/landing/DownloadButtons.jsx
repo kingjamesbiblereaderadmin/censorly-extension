@@ -56,8 +56,8 @@ export default function DownloadButtons({ className = "" }) {
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
           Chrome, Edge, Brave, Firefox, and Opera on desktop; Titanium and other
-          Chromium-based browsers (mobile) that support extensions; and iOS and macOS
-          on the App Store.
+          Chromium-based browsers (mobile) with limited support; and iOS and macOS on
+          the App Store.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export default function DownloadButtons({ className = "" }) {
             ariaLabel="Get Censorly on the Chrome Web Store"
             alt="Available in the Chrome Web Store"
             src={CHROME_BADGE}
-            caption="Titanium & other Chromium browsers (mobile)"
+            caption="Mobile: limited support"
           />
           <BadgeWithCaption
             href={EDGE_URL}

@@ -55,8 +55,9 @@ export default function DownloadButtons({ className = "" }) {
           Filter, hide, or blur unwanted words on any website — 100% locally.
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
-          Chrome, Edge, Brave, Firefox, and Opera on desktop; Chromium-based
-          browsers (mobile); and iOS and macOS on the App Store.
+          Chrome, Edge, Brave, Firefox, and Opera on desktop; Titanium and other
+          Chromium-based browsers (mobile) that support extensions; and iOS and macOS
+          on the App Store.
         </p>
       </div>
 
@@ -69,7 +70,7 @@ export default function DownloadButtons({ className = "" }) {
             ariaLabel="Get Censorly on the Chrome Web Store"
             alt="Available in the Chrome Web Store"
             src={CHROME_BADGE}
-            caption="Chromium-based browsers (mobile)"
+            caption="Titanium & other Chromium browsers (mobile)"
           />
           <BadgeWithCaption
             href={EDGE_URL}

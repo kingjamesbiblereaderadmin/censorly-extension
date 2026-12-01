@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { SectionLabel } from "./HowItWorks";
+import DesktopOnlyBadge from "./DesktopOnlyBadge";
 import ScrollReveal from "./ScrollReveal";
 import { StaggerGroup, RevealItem } from "./Reveal";
 
 const FAQS = [
   {
     q: "Does it work on PDFs?",
-    a: "No — the browser's built-in PDF viewer is off-limits to extensions. Use a separate document tool for PDFs.",
+    a: "No — Chrome's built-in PDF viewer is off-limits to extensions. Use a desktop tool for documents.",
   },
   {
     q: "Does it work on Google Docs?",
@@ -26,8 +27,8 @@ const FAQS = [
     a: "Yes — open source, no subscriptions, no premium tier.",
   },
   {
-    q: "Which devices does it support?",
-    a: "Censorly runs on desktop browsers — Chrome, Edge, Brave, Firefox, and Opera on Windows, Mac, and Linux — plus mobile via Chromium-based browsers. Matching is accent- and leetspeak-aware, so F3C$K is caught when you block "fuck". Censorly is also available for iPhone, iPad, and Mac on the App Store.",
+    q: "Does it work on mobile?",
+    a: "Yes — Chrome, Edge, Brave, Firefox, and Opera on desktop, plus limited support on mobile via Titanium and other Chromium-based browsers that support extensions, and a native app for iPhone, iPad, and Mac on the App Store. Matching is accent- and leetspeak-aware too.",
   },
 ];
 
@@ -44,7 +45,10 @@ export default function FAQ() {
               <h2 className="mt-4 font-heading font-bold text-[hsl(var(--wsp-navy))] tracking-tight" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
                 Questions, answered
               </h2>
-</ScrollReveal>
+              <div className="mt-5">
+                <DesktopOnlyBadge />
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Right: accordion */}

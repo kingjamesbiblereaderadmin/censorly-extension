@@ -14,7 +14,6 @@ const EDGE_URL =
 const FIREFOX_URL = "https://addons.mozilla.org/en-US/firefox/addon/censorly/";
 const OPERA_URL =
   "https://base44.app/api/apps/6a7554db139ec155f84e28de/files/mp/public/6a7554db139ec155f84e28de/513c2d6b2_censorly-v59-opera.zip";
-const TITANIUM_URL = "https://github.com/jqssun/android-titanium-browser";
 
 const badgeLinkClass =
   "inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 min-h-[44px]";
@@ -42,10 +41,7 @@ function BadgeWithCaption({ href, ariaLabel, alt, src, caption, className = "" }
   );
 }
 
-export default function DownloadButtons({
-  className = "",
-  mobileBadgeLabel = "Available on Chromium-based browsers (mobile)",
-}) {
+export default function DownloadButtons({ className = "" }) {
   return (
     <div
       className={`rounded-3xl border border-[hsl(var(--wsp-navy)/0.1)] bg-white/80 shadow-sm overflow-hidden ${className}`}
@@ -59,16 +55,9 @@ export default function DownloadButtons({
           Filter, hide, or blur unwanted words on any website — 100% locally.
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
-          Desktop + limited mobile support: Chrome, Edge, Brave, Firefox, and
-          Opera on desktop, and{" "}
-          <a
-            href={TITANIUM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
-          >
-            {mobileBadgeLabel}
-          </a>
+          Chrome, Edge, Brave, Firefox, and Opera on desktop; Titanium and other
+          Chromium-based browsers (mobile) with limited support; and iOS and macOS on
+          the App Store.
         </p>
       </div>
 
@@ -76,22 +65,13 @@ export default function DownloadButtons({
       <div className="border-t border-[hsl(var(--wsp-navy)/0.1)] px-6 py-6">
         <div className={sectionLabelClass}>Browser Extension</div>
         <div className="mt-4 flex flex-wrap items-start justify-center gap-x-5 gap-y-4">
-          <div className="flex flex-col items-center">
-            <a
-              href={CHROME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Get Censorly on the Chrome Web Store"
-              className={badgeLinkClass}
-            >
-              <img
-                src={CHROME_BADGE}
-                alt="Available in the Chrome Web Store"
-                className={badgeImgClass}
-                draggable={false}
-              />
-            </a>
-          </div>
+          <BadgeWithCaption
+            href={CHROME_URL}
+            ariaLabel="Get Censorly on the Chrome Web Store"
+            alt="Available in the Chrome Web Store"
+            src={CHROME_BADGE}
+            caption="Mobile: limited support"
+          />
           <BadgeWithCaption
             href={EDGE_URL}
             ariaLabel="Get Censorly from Microsoft Edge Add-ons"

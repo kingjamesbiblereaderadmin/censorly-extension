@@ -1,7 +1,7 @@
 export default function AppStoreBadge({ className = "" }) {
   return (
     <a
-      href="https://apps.apple.com/us/app/censorly/id6814797862?mt=12"
+      href="https://apps.apple.com/us/app/censorly/id6814797862"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Download Censorly on the App Store"

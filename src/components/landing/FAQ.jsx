@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Does it work on mobile?",
-    a: "Yes — Chrome, Edge, Brave, Firefox, and Opera on desktop, Edge and Titanium browser on mobile, and a native app for iPhone, iPad, and Mac on the App Store.",
+    a: "Yes — Chrome, Edge, Brave, Firefox, and Opera on desktop, Chromium-based browsers (mobile) that support extensions, and a native app for iPhone, iPad, and Mac on the App Store. Matching is accent- and leetspeak-aware too.",
   },
 ];
 

@@ -165,7 +165,7 @@ export default function PopupMockup() {
         <div className="rounded-[12px]" style={{ background: c.section, border: `1px solid ${c.borderSubtle}`, padding: 12 }}>
           <div className="font-bold" style={{ fontSize: 12, color: c.accent }}>📋 Limitations</div>
           <p className="mt-1.5" style={{ fontSize: 11, color: "#9ec0c0", lineHeight: 1.5 }}>
-            Censorly filters text on web pages, search bars, and text boxes. It cannot read or filter text inside PDFs, Word documents, or other file downloads.
+            Censorly filters text on web pages. It cannot read or filter text inside PDFs, Word documents, or other file downloads.
           </p>
         </div>
       </div>

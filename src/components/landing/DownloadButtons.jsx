@@ -14,7 +14,6 @@ const EDGE_URL =
 const FIREFOX_URL = "https://addons.mozilla.org/en-US/firefox/addon/censorly/";
 const OPERA_URL =
   "https://base44.app/api/apps/6a7554db139ec155f84e28de/files/mp/public/6a7554db139ec155f84e28de/513c2d6b2_censorly-v59-opera.zip";
-const TITANIUM_URL = "https://github.com/jqssun/android-titanium-browser";
 
 const badgeLinkClass =
   "inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--wsp-accent))] focus-visible:ring-offset-2 min-h-[44px]";
@@ -56,16 +55,8 @@ export default function DownloadButtons({ className = "" }) {
           Filter, hide, or blur unwanted words on any website — 100% locally.
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
-          Chrome, Edge, Brave, Firefox, and Opera on desktop; Edge and{" "}
-          <a
-            href={TITANIUM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
-          >
-            Titanium
-          </a>{" "}
-          on mobile; and iOS and macOS on the App Store.
+          Chrome, Edge, Brave, Firefox, and Opera on desktop; Chromium-based
+          browsers (mobile); and iOS and macOS on the App Store.
         </p>
       </div>
 
@@ -78,19 +69,7 @@ export default function DownloadButtons({ className = "" }) {
             ariaLabel="Get Censorly on the Chrome Web Store"
             alt="Available in the Chrome Web Store"
             src={CHROME_BADGE}
-            caption={
-              <>
-                Works on mobile &amp;{" "}
-                <a
-                  href={TITANIUM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
-                >
-                  Titanium
-                </a>
-              </>
-            }
+            caption="Chromium-based browsers (mobile)"
           />
           <BadgeWithCaption
             href={EDGE_URL}

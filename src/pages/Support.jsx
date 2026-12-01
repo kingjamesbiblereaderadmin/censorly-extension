@@ -10,7 +10,7 @@ const TOPICS = [
     title: "Supported browsers",
     bullets: [
       "Desktop Chromium browsers — Chrome, Edge, and Brave — plus Firefox and Opera on Windows, Mac, and Linux.",
-      "Chromium-based mobile browsers (such as Titanium) that support extensions.",
+      "Chromium-based mobile browsers that support extensions (mobile).",
       "Censorly is also available for iPhone, iPad, and Mac on the App Store.",
     ],
   },
@@ -20,7 +20,7 @@ const TOPICS = [
     bullets: [
       "Chrome, Edge, and Brave: install directly from the Chrome Web Store using the store links on the home page.",
       "Firefox: install from Firefox Add-ons using the links on the home page.",
-      "Chromium-based mobile browsers (such as Titanium): navigate to the Chrome Web Store, enable Desktop site using the menu button ⋮ in the top right corner, and proceed as normal.",
+      "Chromium-based mobile browsers: navigate to the Chrome Web Store, enable Desktop site using the menu button ⋮ in the top right corner, and proceed as normal.",
       "Opera is the only browser that needs a manual install: download the zip, unzip it, and load it unpacked from the extensions page (enable developer mode first).",
     ],
   },

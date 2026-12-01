@@ -44,7 +44,7 @@ function BadgeWithCaption({ href, ariaLabel, alt, src, caption, className = "" }
 
 export default function DownloadButtons({
   className = "",
-  mobileBadgeLabel = "Available on Titanium browser (mobile)",
+  mobileBadgeLabel = "Available on Chromium-based browsers (mobile)",
 }) {
   return (
     <div

@@ -73,22 +73,25 @@ export default function DownloadButtons({ className = "" }) {
       <div className="border-t border-[hsl(var(--wsp-navy)/0.1)] px-6 py-6">
         <div className={sectionLabelClass}>Browser Extension</div>
         <div className="mt-4 flex flex-wrap items-start justify-center gap-x-5 gap-y-4">
-          <div className="flex flex-col items-center">
-            <a
-              href={CHROME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Get Censorly on the Chrome Web Store"
-              className={badgeLinkClass}
-            >
-              <img
-                src={CHROME_BADGE}
-                alt="Available in the Chrome Web Store"
-                className={badgeImgClass}
-                draggable={false}
-              />
-            </a>
-          </div>
+          <BadgeWithCaption
+            href={CHROME_URL}
+            ariaLabel="Get Censorly on the Chrome Web Store"
+            alt="Available in the Chrome Web Store"
+            src={CHROME_BADGE}
+            caption={
+              <>
+                Works on mobile &amp;{" "}
+                <a
+                  href={TITANIUM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
+                >
+                  Titanium
+                </a>
+              </>
+            }
+          />
           <BadgeWithCaption
             href={EDGE_URL}
             ariaLabel="Get Censorly from Microsoft Edge Add-ons"

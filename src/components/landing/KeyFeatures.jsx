@@ -7,7 +7,7 @@ const FEATURES = [
   { icon: Languages, title: "Accent-insensitive matching", body: "No dodging the filter with diacritics — block \"spam\" and \"späm\" is caught too. Each word can use Exact or Wildcard matching, and Wildcard catches endings too — spam also filters spamming, spammer, and spammed." },
   { icon: Minus, title: "Hyphen & underscore matching", body: "\"get-rich\" and \"get_rich\" are caught as one. Hyphens, underscores, and dashes are treated as spaces." },
   { icon: Ban, title: "Per-site exclusion", body: "Need the raw word on one site? Disable filtering per domain with one toggle in the popup." },
-  { icon: Search, title: "Search bar & text box censoring", body: "Filtered words are masked inside inputs, comment boxes, and search fields — not just body text." },
+  { icon: Search, title: "Leetspeak-proof matching", body: "Obfuscated spellings get caught too — block \"fuck\" and F3C$K is filtered; block \"shit\" and $HÎT, sh1t, and b1tch are caught as well. Digits and symbols are folded to their letters before matching." },
   { icon: RefreshCw, title: "Auto re-filtering on dynamic pages", body: "Infinite scroll, lazy-loaded comments, and SPA navigation are re-scanned the instant new content appears." },
   { icon: SunMoon, title: "Light & dark mode support", body: "Censor bars and blur adapt to each site's theme, so redaction reads seamlessly day or night." },
   { icon: Globe2, title: "Works on every website", body: "News, forums, social feeds — if a page renders text, Censorly filters it the moment it loads." },

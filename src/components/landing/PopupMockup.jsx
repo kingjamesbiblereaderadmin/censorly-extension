@@ -58,12 +58,6 @@ export default function PopupMockup() {
 
       {/* CONTENT */}
       <div style={{ background: c.bg, padding: "16px 18px" }} className="space-y-3.5">
-        {/* Platform note */}
-        <div className="rounded-[10px] flex items-center gap-1.5" style={{ background: "rgba(20,184,166,0.15)", border: `1px solid ${c.borderSubtle}`, padding: "8px 12px", fontSize: 11, color: c.dim }}>
-          <span className="font-bold" style={{ color: c.accent }}>💻 Desktop · 📱 Mobile · 🍎 iOS</span>
-          <span>— Chrome, Edge &amp; Brave; Edge &amp; Titanium; App Store</span>
-        </div>
-
         {/* Toggle row */}
         <div className="flex items-center justify-between rounded-[12px]" style={{ background: c.input, border: `1px solid ${c.borderSubtle}`, padding: "12px 14px" }}>
           <span className="font-medium" style={{ fontSize: 14, color: c.text }}>Filtering enabled</span>

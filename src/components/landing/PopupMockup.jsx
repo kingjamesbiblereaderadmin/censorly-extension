@@ -172,7 +172,7 @@ export default function PopupMockup() {
 
       {/* FOOTER */}
       <div className="text-center" style={{ background: c.bg, padding: "12px 18px", fontSize: 10, color: c.muted, borderTop: `1px solid ${c.borderSubtle}` }}>
-        Censorly v5.5 · Website · Contact
+        Censorly v6.7 · Website · Contact
       </div>
     </div>
   );

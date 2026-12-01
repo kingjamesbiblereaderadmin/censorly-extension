@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Does it work on mobile?",
-    a: "No — browser extensions don't run on mobile browsers. Censorly is desktop only and works in Chrome, Edge, and Brave on Windows, Mac, and Linux.",
+    a: "Yes — Chrome, Edge, Brave, Firefox, and Opera on desktop, Edge and Titanium browser on mobile, and a native app for iPhone, iPad, and Mac on the App Store.",
   },
 ];
 

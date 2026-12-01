@@ -8,7 +8,7 @@ const TOPICS = [
   {
     icon: MonitorSmartphone,
     title: "Supported browsers",
-    body: "Censorly runs on desktop Chromium browsers — Chrome, Edge, and Brave — plus Firefox and Opera on Windows, Mac, and Linux. It does not run on mobile browsers.",
+    body: "Censorly runs on desktop Chromium browsers — Chrome, Edge, and Brave — plus Firefox and Opera on Windows, Mac, and Linux. On mobile it works in Edge and Titanium browser, and there's a native app for iPhone, iPad, and Mac on the App Store.",
   },
   {
     icon: Puzzle,

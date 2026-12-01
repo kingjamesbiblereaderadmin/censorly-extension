@@ -42,10 +42,7 @@ function BadgeWithCaption({ href, ariaLabel, alt, src, caption, className = "" }
   );
 }
 
-export default function DownloadButtons({
-  className = "",
-  mobileBadgeLabel = "available on Chromium-based browsers (mobile)",
-}) {
+export default function DownloadButtons({ className = "" }) {
   return (
     <div
       className={`rounded-3xl border border-[hsl(var(--wsp-navy)/0.1)] bg-white/80 shadow-sm overflow-hidden ${className}`}
@@ -59,16 +56,16 @@ export default function DownloadButtons({
           Filter, hide, or blur unwanted words on any website — 100% locally.
         </p>
         <p className="mt-2 text-center text-xs leading-relaxed text-neutral-700">
-          Desktop + limited mobile support: Chrome, Edge, Brave, Firefox, and
-          Opera on desktop, and{" "}
+          Chrome, Edge, Brave, Firefox, and Opera on desktop; Edge and{" "}
           <a
             href={TITANIUM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium underline decoration-dotted hover:text-[hsl(var(--wsp-accent))] transition-colors"
           >
-            {mobileBadgeLabel}
-          </a>
+            Titanium
+          </a>{" "}
+          on mobile; and iOS and macOS on the App Store.
         </p>
       </div>
 
